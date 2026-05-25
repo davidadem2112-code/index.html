@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>የ90 ቀን እቅድ ፖርታል</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #f0efe9;
+    --border: #e0ddd4;
+    --border2: #c8c4b8;
+    --text: #1a1917;
+    --text2: #6b6860;
+    --text3: #9e9b93;
+    --green: #1D9E75;
+    --green-bg: #e1f5ee;
+    --green-text: #0F6E56;
+    --purple: #534AB7;
+    --purple-bg: #EEEDFE;
+    --purple-text: #3C3489;
+    --orange: #D85A30;
+    --orange-bg: #FAECE7;
+    --orange-text: #993C1D;
+    --amber: #BA7517;
+    --amber-bg: #FAEEDA;
+    --amber-text: #854F0B;
+    --blue: #185FA5;
+    --blue-bg: #E6F1FB;
+    --blue-text: #0C447C;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412;
+      --surface: #1e1d1b;
+      --surface2: #272623;
+      --border: #2e2d2a;
+      --border2: #3e3d38;
+      --text: #f0ede6;
+      --text2: #9e9b93;
+      --text3: #6b6860;
+      --green-bg: #0a2e22;
+      --green-text: #5DCAA5;
+      --purple-bg: #1a1840;
+      --purple-text: #AFA9EC;
+      --orange-bg: #2e1510;
+      --orange-text: #F0997B;
+      --amber-bg: #2a1e08;
+      --amber-text: #FAC775;
+      --blue-bg: #0a1e36;
+      --blue-text: #85B7EB;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .app { max-width: 720px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; gap: 12px; flex-wrap: wrap; }
+  .brand h1 { font-size: 22px; font-weight: 600; color: var(--text); letter-spacing: -0.3px; }
+  .brand p { font-size: 13px; color: var(--text2); margin-top: 3px; }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .streak { display: inline-flex; align-items: center; gap: 5px; background: var(--amber-bg); color: var(--amber-text); border-radius: 20px; padding: 5px 12px; font-size: 13px; font-weight: 500; }
+  .btn { padding: 7px 14px; border: 1px solid var(--border2); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; font-size: 13px; color: var(--text); font-family: inherit; transition: all 0.15s; }
+  .btn:hover { background: var(--surface2); border-color: var(--border2); }
+  .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn-primary:hover { opacity: 0.85; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 2px; background: var(--surface2); border-radius: var(--radius-sm); padding: 3px; margin-bottom: 20px; }
+  .tab { flex: 1; padding: 8px 4px; font-size: 13px; cursor: pointer; color: var(--text2); border-radius: 7px; text-align: center; transition: all 0.15s; border: none; background: transparent; font-family: inherit; font-weight: 400; }
+  .tab.active { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: var(--shadow); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Metrics */
+  .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+  @media (min-width: 500px) { .metrics { grid-template-columns: repeat(4, 1fr); } }
+  .metric { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+  .metric .m-label { font-size: 11px; color: var(--text3); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .metric .m-value { font-size: 24px; font-weight: 600; color: var(--text); line-height: 1; }
+  .metric .m-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+  /* Goal cards */
+  .goals { display: grid; gap: 10px; }
+  .goal-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+  .goal-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .goal-icon { width: 36px; height: 36px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .goal-meta { flex: 1; min-width: 0; }
+  .goal-name { font-size: 14px; font-weight: 500; }
+  .goal-desc { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .goal-val { font-size: 13px; font-weight: 500; }
+  .progress-row { display: flex; align-items: center; gap: 10px; }
+  .pbar { flex: 1; height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+  .pfill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+  .ppct { font-size: 12px; color: var(--text2); min-width: 36px; text-align: right; }
+  .goal-actions { margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .goal-btn { padding: 5px 12px; border: 1px solid var(--border2); border-radius: 6px; background: transparent; cursor: pointer; font-size: 12px; color: var(--text); font-family: inherit; transition: all 0.15s; }
+  .goal-btn:hover { background: var(--surface2); }
+
+  /* Tracker */
+  .tracker-nav { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .tracker-nav button { width: 34px; height: 34px; border: 1px solid var(--border2); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; font-size: 16px; color: var(--text); display: flex; align-items: center; justify-content: center; }
+  .tracker-nav button:hover { background: var(--surface2); }
+  .tracker-date { flex: 1; text-align: center; font-size: 15px; font-weight: 500; }
+  .checklist { display: grid; gap: 8px; margin-bottom: 16px; }
+  .check-item { display: flex; align-items: center; gap: 12px; padding: 13px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: all 0.15s; user-select: none; }
+  .check-item:hover { border-color: var(--border2); }
+  .check-item.checked { border-color: var(--green); background: var(--green-bg); }
+  .check-box { width: 22px; height: 22px; border-radius: 5px; border: 1.5px solid var(--border2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; }
+  .check-item.checked .check-box { background: var(--green); border-color: var(--green); color: #fff; }
+  .check-label { font-size: 14px; color: var(--text2); }
+  .check-item.checked .check-label { color: var(--green-text); font-weight: 500; }
+  .inputs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .input-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+  .input-label { font-size: 12px; color: var(--text2); margin-bottom: 8px; }
+  .input-row { display: flex; align-items: center; gap: 8px; }
+  .input-row input { flex: 1; font-size: 18px; font-weight: 500; border: none; background: transparent; color: var(--text); font-family: inherit; outline: none; width: 80px; }
+  .input-row span { font-size: 13px; color: var(--text2); }
+
+  /* Calendar */
+  .cal-section { margin-top: 8px; }
+  .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .cal-title { font-size: 13px; font-weight: 500; color: var(--text2); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-day { aspect-ratio: 1; border-radius: 5px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--text3); background: var(--surface); cursor: pointer; transition: all 0.12s; font-weight: 400; }
+  .cal-day:hover:not(.weekend):not(.future) { border-color: var(--green); }
+  .cal-day.done { background: var(--green); border-color: var(--green-text); color: #fff; font-weight: 500; }
+  .cal-day.today { border: 2px solid var(--text); }
+  .cal-day.selected { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .cal-day.weekend { opacity: 0.3; cursor: default; }
+  .cal-day.future { opacity: 0.4; cursor: default; }
+  .legend { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+  .legend span { font-size: 11px; color: var(--text2); display: flex; align-items: center; gap: 5px; }
+  .ldot { width: 10px; height: 10px; border-radius: 2px; }
+
+  /* Edit panel */
+  .edit-panel { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 20px; display: none; }
+  .edit-panel.open { display: block; }
+  .edit-title { font-size: 14px; font-weight: 500; margin-bottom: 14px; }
+  .edit-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .edit-row label { font-size: 13px; color: var(--text2); min-width: 120px; }
+  .edit-row input { padding: 7px 10px; border: 1px solid var(--border2); border-radius: 6px; background: var(--surface); color: var(--text); font-family: inherit; font-size: 13px; }
+
+  /* Progress overall */
+  .overall-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 10px; }
+  .overall-label { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .overall-label span { font-size: 13px; color: var(--text2); }
+  .overall-label strong { font-size: 13px; font-weight: 600; }
+  .big-bar { height: 10px; background: var(--surface2); border-radius: 5px; overflow: hidden; }
+  .big-fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--green), var(--blue)); transition: width 0.5s ease; }
+
+  .section-label { font-size: 12px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px; margin-top: 20px; }
+
+  .note { font-size: 12px; color: var(--text3); font-style: italic; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="brand">
+      <h1>የ90 ቀን እቅድ ፖርታል</h1>
+      <p id="dateRangeLabel">ግንቦት 25 – ነሐሴ 22, 2017 ዓ.ም</p>
+    </div>
+    <div class="header-actions">
+      <div class="streak">🔥 <span id="streakNum">0</span> ቀን</div>
+      <button class="btn" onclick="toggleEdit()">⚙ አስተካክል</button>
+    </div>
+  </div>
+
+  <div class="edit-panel" id="editPanel">
+    <div class="edit-title">ቀን አስተካክል</div>
+    <div class="edit-row">
+      <label>ዛሬ (ወቅቱ ቀን)</label>
+      <input type="date" id="editToday">
+    </div>
+    <div class="edit-row">
+      <label>የጀመርኩበት ቀን</label>
+      <input type="date" id="editStart">
+    </div>
+    <button class="btn btn-primary" onclick="saveEdit()" style="margin-top:4px;">አስቀምጥ</button>
+    <button class="btn" onclick="toggleEdit()" style="margin-top:4px;margin-left:6px;">ዝጋ</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('overview')">አጠቃላይ</button>
+    <button class="tab" onclick="showTab('goals')">ግቦች</button>
+    <button class="tab" onclick="showTab('tracker')">ዕለት ክትትል</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="tab-content active" id="tab-overview">
+    <div class="metrics">
+      <div class="metric">
+        <div class="m-label">ያለፉ ቀናት</div>
+        <div class="m-value" id="metDaysPassed">0</div>
+        <div class="m-sub">ከ 65 ቀናት</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">የቱተር ገቢ</div>
+        <div class="m-value" id="metEarnings">0</div>
+        <div class="m-sub">ዒላማ 60,000 ብር</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">የተነበቡ መጽሐፍ</div>
+        <div class="m-value" id="metBooks">0</div>
+        <div class="m-sub">ዒላማ 12</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">አንድምታ ቀናት</div>
+        <div class="m-value" id="metAndimta">0</div>
+        <div class="m-sub">ዒላማ 3 ቀን</div>
+      </div>
+    </div>
+    <div class="overall-bar">
+      <div class="overall-label"><span>አጠቃላይ ሂደት</span><strong id="overallPct">0%</strong></div>
+      <div class="big-bar"><div class="big-fill" id="overallFill" style="width:0%"></div></div>
+    </div>
+    <div class="section-label">ሁሉም ግቦች</div>
+    <div class="goals" id="overviewGoals"></div>
+  </div>
+
+  <!-- GOALS -->
+  <div class="tab-content" id="tab-goals">
+    <div class="goals" id="goalsTab"></div>
+  </div>
+
+  <!-- TRACKER -->
+  <div class="tab-content" id="tab-tracker">
+    <div class="tracker-nav">
+      <button onclick="moveDay(-1)">◀</button>
+      <div class="tracker-date" id="trackerDateLabel"></div>
+      <button onclick="moveDay(1)">▶</button>
+    </div>
+    <div class="checklist" id="checklist"></div>
+    <div class="inputs-row">
+      <div class="input-card">
+        <div class="input-label">💰 ዛሬ ካስተማሩ (ብር)</div>
+        <div class="input-row">
+          <input type="number" id="inEarnings" min="0" value="0" oninput="saveDay()">
+          <span>ብር</span>
+        </div>
+      </div>
+      <div class="input-card">
+        <div class="input-label">📖 ያጠናሁ ሰዓት</div>
+        <div class="input-row">
+          <input type="number" id="inStudy" min="0" max="24" value="0" oninput="saveDay()">
+          <span>ሰዓት</span>
+        </div>
+      </div>
+    </div>
+    <div class="input-card" style="margin-bottom:16px;">
+      <div class="input-label">📚 የኮርስ ሂደት (%)</div>
+      <div class="input-row">
+        <input type="range" id="inCourse" min="0" max="100" value="0" oninput="updateCourseLabel();saveDay()" style="flex:1;">
+        <span id="courseLabel" style="min-width:36px;font-weight:500;font-size:15px;">0%</span>
+      </div>
+    </div>
+    <div class="cal-section">
+      <div class="cal-title" style="margin-bottom:8px;font-size:13px;font-weight:500;color:var(--text2);">የ90 ቀን ካሌንደር</div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="legend">
+        <span><div class="ldot" style="background:var(--green);"></div> ተጠናቅቋል</span>
+        <span><div class="ldot" style="background:var(--surface);border:1px solid var(--border2);"></div> ያልተጠናቀቀ</span>
+        <span><div class="ldot" style="background:var(--surface2);opacity:0.5;"></div> ቅዳሜ/እሁድ</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const GOALS = [
+  { id:'tutor',    name:'ቱተር ማስተማር',    desc:'60,000 ብር ለማግኘት',       icon:'💰', color:'#1D9E75', bg:'#e1f5ee', target:60000, unit:'ብር',   type:'earnings' },
+  { id:'spiritual',name:'መንፈሳዊ ንባብ',    desc:'በሳምንት 1 = 12 መጽሐፍ',    icon:'📖', color:'#534AB7', bg:'#EEEDFE', target:12,    unit:'መጽሐፍ',type:'books'    },
+  { id:'exercise', name:'አካላዊ እንቅስቃሴ',  desc:'65 ቀናት (የሥራ ቀናት)',      icon:'🏃', color:'#D85A30', bg:'#FAECE7', target:65,    unit:'ቀን',   type:'daily'   },
+  { id:'andimta',  name:'አንድምታ ትርጓሜ',   desc:'3 ቀን በቃል',               icon:'🕊️', color:'#BA7517', bg:'#FAEEDA', target:3,     unit:'ቀን',   type:'andimta' },
+  { id:'courses',  name:'Add ኮርሶች',      desc:'1ኛ ዓመት add ኮርሶች',       icon:'📚', color:'#185FA5', bg:'#E6F1FB', target:100,   unit:'%',    type:'course'  },
+];
+
+const CHECKS = [
+  { id:'exercise',  label:'አካላዊ እንቅስቃሴ ሠራሁ' },
+  { id:'spiritual', label:'መንፈሳዊ ጽሑፍ አነበብኩ' },
+  { id:'courses',   label:'ኮርሶቼን አጠናሁ' },
+  { id:'tutored',   label:'ቱተር አስተምሬያለሁ' },
+  { id:'andimta',   label:'አንድምታ ተቀብያለሁ' },
+];
+
+let S = { startDate:'2025-06-02', today:'2025-06-02', trackerDay:'2025-06-02', data:{} };
+
+function load() {
+  try { const s = localStorage.getItem('p90_v2'); if(s) S = Object.assign(S, JSON.parse(s)); } catch(e){}
+  S.trackerDay = S.today;
+}
+function save() { try { localStorage.setItem('p90_v2', JSON.stringify(S)); } catch(e){} }
+
+function dk(d) { return typeof d === 'string' ? d : d.toISOString().split('T')[0]; }
+function isWE(d) { const day = new Date(d+'T12:00:00').getDay(); return day===0||day===6; }
+function addDays(s,n) { const d = new Date(s+'T12:00:00'); d.setDate(d.getDate()+n); return dk(d); }
+function daysBetween(a,b) { return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000); }
+function workdaysBetween(a,b) {
+  let c=0, cur=a;
+  while(cur<=b){ if(!isWE(cur)) c++; cur=addDays(cur,1); }
+  return c;
+}
+
+function totEarnings() { return Object.values(S.data).reduce((s,d)=>s+(d.earnings||0),0); }
+function totBooks()    { return Object.values(S.data).reduce((s,d)=>s+(d.books||0),0); }
+function totExercise() { return Object.values(S.data).filter(d=>d.exercise).length; }
+function totAndimta()  { return Object.values(S.data).reduce((s,d)=>s+(d.andimta||0),0); }
+function totCourse()   { return (S.data[S.today]||{}).course||0; }
+
+function goalVal(g) {
+  if(g.type==='earnings') return totEarnings();
+  if(g.type==='books')    return totBooks();
+  if(g.type==='daily')    return totExercise();
+  if(g.type==='andimta')  return totAndimta();
+  if(g.type==='course')   return totCourse();
+  return 0;
+}
+
+function fmtVal(g,v) {
+  if(g.id==='tutor') return v.toLocaleString()+' ብ';
+  return v+' '+g.unit;
+}
+
+function goalCard(g, full) {
+  const v = Math.min(goalVal(g), g.target);
+  const pct = Math.round(v/g.target*100);
+  let actions = '';
+  if (full) {
+    if (g.id==='spiritual') actions = `<button class="goal-btn" onclick="addBook()">+ 1 መጽሐፍ አነበብኩ</button>`;
+    else if (g.id==='andimta') actions = `<button class="goal-btn" onclick="addAndimta()">+ 1 ቀን አጠናሁ</button>`;
+    else if (g.id==='tutor') actions = `<span class="note">ዕለት ክትትል ካርዱ ላይ ያስቀምጡ</span>`;
+    else if (g.id==='exercise') actions = `<span class="note">ዕለት ክትትል ካርዱ ላይ ምልክት ያድርጉ</span>`;
+    else if (g.id==='courses') actions = `<span class="note">ዕለት ክትትል ካርዱ ላይ % ያስቀምጡ</span>`;
+  }
+  return `<div class="goal-card">
+    <div class="goal-top">
+      <div class="goal-icon" style="background:${g.bg};">${g.icon}</div>
+      <div class="goal-meta">
+        <div class="goal-name">${g.name}</div>
+        <div class="goal-desc">${g.desc}</div>
+      </div>
+      <div class="goal-val" style="color:${g.color};">${fmtVal(g,v)}</div>
+    </div>
+    <div class="progress-row">
+      <div class="pbar"><div class="pfill" style="width:${pct}%;background:${g.color};"></div></div>
+      <div class="ppct">${pct}%</div>
+    </div>
+    ${full && actions ? `<div class="goal-actions">${actions}</div>` : ''}
+  </div>`;
+}
+
+function addBook() {
+  if(!S.data[S.today]) S.data[S.today]={};
+  S.data[S.today].books = (S.data[S.today].books||0)+1;
+  save(); render();
+}
+function addAndimta() {
+  if(!S.data[S.today]) S.data[S.today]={};
+  S.data[S.today].andimta = (S.data[S.today].andimta||0)+1;
+  save(); render();
+}
+
+function getStreak() {
+  let streak=0, cur=S.today;
+  while(true){
+    if(isWE(cur)){ cur=addDays(cur,-1); continue; }
+    const d=S.data[cur]||{};
+    const active=d.exercise||d.spiritual||d.tutored||d.andimta||d.books;
+    if(active){ streak++; cur=addDays(cur,-1); } else break;
+  }
+  return streak;
+}
+
+function getOverallPct() {
+  const vals = GOALS.map(g => Math.min(goalVal(g)/g.target, 1));
+  return Math.round(vals.reduce((s,v)=>s+v,0)/GOALS.length*100);
+}
+
+function renderOverview() {
+  const passed = workdaysBetween(S.startDate, S.today);
+  document.getElementById('metDaysPassed').textContent = passed;
+  document.getElementById('metEarnings').textContent = totEarnings().toLocaleString();
+  document.getElementById('metBooks').textContent = totBooks();
+  document.getElementById('metAndimta').textContent = totAndimta();
+  const op = getOverallPct();
+  document.getElementById('overallPct').textContent = op+'%';
+  document.getElementById('overallFill').style.width = op+'%';
+  document.getElementById('overviewGoals').innerHTML = GOALS.map(g=>goalCard(g,false)).join('');
+  document.getElementById('streakNum').textContent = getStreak();
+}
+
+function renderGoalsTab() {
+  document.getElementById('goalsTab').innerHTML = GOALS.map(g=>goalCard(g,true)).join('');
+}
+
+function renderTracker() {
+  const d = S.trackerDay;
+  const nd = new Date(d+'T12:00:00');
+  const days = ['እሁድ','ሰኞ','ማክሰኞ','ረቡዕ','ሐሙስ','ዓርብ','ቅዳሜ'];
+  const months = ['ጃን','ፌብ','ማርች','ኤፕ','ሜይ','ጁን','ጁላ','ኦገ','ሴፕ','ኦክ','ኖቭ','ዲሴ'];
+  document.getElementById('trackerDateLabel').textContent = `${days[nd.getDay()]}፣ ${months[nd.getMonth()]} ${nd.getDate()}, ${nd.getFullYear()}`;
+
+  const dd = S.data[d]||{};
+  document.getElementById('checklist').innerHTML = CHECKS.map(c=>`
+    <div class="check-item ${dd[c.id]?'checked':''}" onclick="toggleCheck('${c.id}')">
+      <div class="check-box">${dd[c.id]?'✓':''}</div>
+      <span class="check-label">${c.label}</span>
+    </div>`).join('');
+
+  document.getElementById('inEarnings').value = dd.earnings||0;
+  document.getElementById('inStudy').value = dd.studyHours||0;
+  const cp = dd.course||0;
+  document.getElementById('inCourse').value = cp;
+  document.getElementById('courseLabel').textContent = cp+'%';
+
+  renderCalendar();
+}
+
+function toggleCheck(field) {
+  if(!S.data[S.trackerDay]) S.data[S.trackerDay]={};
+  S.data[S.trackerDay][field] = !S.data[S.trackerDay][field];
+  save(); render();
+}
+
+function saveDay() {
+  if(!S.data[S.trackerDay]) S.data[S.trackerDay]={};
+  S.data[S.trackerDay].earnings = parseFloat(document.getElementById('inEarnings').value)||0;
+  S.data[S.trackerDay].studyHours = parseFloat(document.getElementById('inStudy').value)||0;
+  S.data[S.trackerDay].course = parseInt(document.getElementById('inCourse').value)||0;
+  save(); render();
+}
+
+function updateCourseLabel() {
+  document.getElementById('courseLabel').textContent = document.getElementById('inCourse').value+'%';
+}
+
+function moveDay(dir) {
+  let d = S.trackerDay;
+  do { d = addDays(d, dir); } while(isWE(d));
+  const end = addDays(S.startDate, 89);
+  if(d >= S.startDate && d <= S.today && d <= end) { S.trackerDay = d; render(); }
+}
+
+function renderCalendar() {
+  const end = addDays(S.startDate, 89);
+  let html='', cur=S.startDate;
+  for(let i=0;i<90;i++){
+    const key=addDays(S.startDate,i);
+    const nd=new Date(key+'T12:00:00');
+    const dd=S.data[key]||{};
+    const we=isWE(key);
+    const future=key>S.today;
+    const isToday=key===S.today;
+    const isSelected=key===S.trackerDay;
+    const done=!we&&!future&&(dd.exercise||dd.spiritual||dd.tutored||dd.andimta||dd.books);
+    let cls='cal-day';
+    if(we) cls+=' weekend';
+    else if(done) cls+=' done';
+    else if(future) cls+=' future';
+    if(isToday) cls+=' today';
+    if(isSelected&&!we) cls+=' selected';
+    html+=`<div class="${cls}" onclick="${!we&&!future?`setDay('${key}')`:''}" title="${key}">${nd.getDate()}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML=html;
+}
+
+function setDay(key) { S.trackerDay=key; render(); }
+
+function toggleEdit() {
+  const p=document.getElementById('editPanel');
+  const open=p.classList.toggle('open');
+  if(open){
+    document.getElementById('editToday').value=S.today;
+    document.getElementById('editStart').value=S.startDate;
+  }
+}
+function saveEdit() {
+  const t=document.getElementById('editToday').value;
+  const s=document.getElementById('editStart').value;
+  if(t) S.today=t;
+  if(s) S.startDate=s;
+  S.trackerDay=S.today;
+  save(); toggleEdit(); render();
+}
+
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  const tabs=['overview','goals','tracker'];
+  document.querySelectorAll('.tab')[tabs.indexOf(name)].classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+function render() {
+  renderOverview();
+  renderGoalsTab();
+  renderTracker();
+  const nd=new Date(S.startDate+'T12:00:00');
+  const endD=new Date(S.startDate+'T12:00:00'); endD.setDate(endD.getDate()+89);
+  const em=['ጃን','ፌብ','ማርች','ኤፕ','ሜይ','ጁን','ጁላ','ኦገ','ሴፕ','ኦክ','ኖቭ','ዲሴ'];
+  document.getElementById('dateRangeLabel').textContent=`${em[nd.getMonth()]} ${nd.getDate()} – ${em[endD.getMonth()]} ${endD.getDate()}, ${endD.getFullYear()}`;
+}
+
+load(); render();
+</script>
+</body>
+</html>
